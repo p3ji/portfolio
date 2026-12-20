@@ -8,7 +8,12 @@ from email.utils import parsedate_to_datetime
 
 FEED_URL = "https://p3ji.substack.com/feed"
 TIMELINE_JSON_PATH = "_data/timeline.json"
-VAULT_PORTFOLIO_PATH = r"D:\Brain2\Projects\portfolio.md"
+# Vault location: override with BRAIN_VAULT_PATH, else ~/Brain2 (macOS).
+# Was hardcoded to the old Windows path D:\Brain2 — vault sync silently skipped on this machine.
+VAULT_PORTFOLIO_PATH = os.path.join(
+    os.environ.get("BRAIN_VAULT_PATH") or os.path.expanduser("~/Brain2"),
+    "Projects", "portfolio.md",
+)
 
 def fetch_rss_feed():
     try:
