@@ -165,6 +165,42 @@ if os.path.exists(index_html_path):
         f.write(index_html)
     print("Updated index.html with Last GitHub Update date and project counts.")
 
+# 5c. Sync to visualportfolio if present
+visual_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "visualportfolio")
+if os.path.exists(visual_dir):
+    try:
+        vp_history_path = os.path.join(visual_dir, "brain_stats_history.json")
+        with open(vp_history_path, 'w', encoding='utf-8') as f:
+            json.dump(history, f, indent=2)
+        
+        diff_7d = (total_nodes - count_7d) if count_7d is not None else 0
+        diff_str = f"+{diff_7d}" if diff_7d >= 0 else f"{diff_7d}"
+        
+        vp_html_path = os.path.join(visual_dir, "index.html")
+        if os.path.exists(vp_html_path):
+            with open(vp_html_path, 'r', encoding='utf-8') as f:
+                vp_html = f.read()
+            vp_html = re.sub(
+                r'(<span class="pkg-node-count">)\d+(</span>)',
+                rf'\g<1>{total_nodes}\g<2>',
+                vp_html
+            )
+            vp_html = re.sub(
+                r'(<b class="pkg-node-count">)\d+(</b>)',
+                rf'\g<1>{total_nodes}\g<2>',
+                vp_html
+            )
+            vp_html = re.sub(
+                r'(<span class="pkg-week-diff">)[^<]+(</span>)',
+                rf'\g<1>{diff_str}\g<2>',
+                vp_html
+            )
+            with open(vp_html_path, 'w', encoding='utf-8') as f:
+                f.write(vp_html)
+        print(f"Synced stats to visualportfolio: {total_nodes} nodes ({diff_str} this week).")
+    except Exception as e:
+        print("Warning: Could not sync to visualportfolio:", e)
+
 # 6. Commit and push changes to GitHub to rebuild the page and update the "Last GitHub Update" date
 try:
     import subprocess

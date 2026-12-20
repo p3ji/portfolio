@@ -1,14 +1,15 @@
 # portfolio — Agent Guide
 
-> Single source of truth for *how to work on this repo*. Both Claude and Antigravity read this file (`CLAUDE.md` and `GEMINI.md` just point here). Keep it short.
+> Single source of truth for *how to work on this repo*. Claude, Hermes, and Antigravity all read this file (`CLAUDE.md` and `GEMINI.md` just point here). Keep it short (<100 lines). *(Updated 2026-10-16.)*
 
-**Brain note (goals, backlog, full context):** [portfolio.md](file:///H:/My%20Drive/Brain2_backup/Projects/portfolio.md)
+**Brain note (goals, backlog, full context):** [portfolio.md](file:///Users/pushp/Brain2/Projects/portfolio.md)
 **GitHub:** https://github.com/p3ji/portfolio
 
 ## Run / build / test
-- **Run:** open `index.html`, or `python -m http.server 8000` → http://localhost:8000
-- **Update brain stats:** `python update_brain_stats.py` (run from this folder) — refreshes the "digital brain" node count in `index.html` from `brain_stats_history.json`. This is invoked automatically by the vault's daily agent (`Brain2\scripts\daily_run.py`).
+- **Run:** open `index.html`, or `python3 -m http.server 8000` → http://localhost:8000
+- **Update brain stats:** `python3 update_brain_stats.py` (run from this folder) — refreshes the "digital brain" node count in `index.html` from `brain_stats_history.json`. Invoked automatically by `/Users/pushp/Brain2/scripts/daily_run.py`.
 - Static **HTML/CSS/JS** — no build step.
+- **Multi-Agent Division of Labor:** Hermes refreshes `brain_stats_history.json` and `index.html` stats via `daily_run.py`; Antigravity owns UI/UX, `_data/timeline.json`, `reflections/*.html`, and `style.css` cache-busting (`?v=N`). Never nest standalone sibling repos (e.g. `watspeed`) inside `portfolio/`.
 
 ## Decision Routing (When you update the notes)
 
@@ -63,7 +64,6 @@ When a chat session produces bugs, decisions, or changes, **route them here:**
 
 ## Open Bugs
 *(Log bugs here as discovered)*
-- (fixed 2026-09-28) `update_brain_stats.py` counted the vault at old Windows path `D:\Brain2` → published "0 nodes". Now reads `~/Brain2` (override: `BRAIN_VAULT_PATH`).
 
 ## Pending Features / Decisions
 *(Log decisions and new feature requests here)*
